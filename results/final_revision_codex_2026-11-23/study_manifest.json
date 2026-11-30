@@ -1,0 +1,49 @@
+{
+  "project": "teoria-computacao-llm",
+  "evaluation_version": "final_revision_codex_2026-11-23",
+  "transport": "codex_cli_chatgpt_subscription",
+  "runner_path": "/Users/dantecosta/Documents/GitHub/docs/verification/final-evaluation-2026-11-23/run_broad.py",
+  "runner_sha256": "06ff1f72181419b4adb15163fd134d459749e41bfc949d61106062fa54956955",
+  "freeze_file_path": "/Users/dantecosta/Documents/GitHub/docs/verification/final-evaluation-2026-11-23/runtime_freeze.json",
+  "freeze_file_sha256": "1fe6abc7b0f0db7bf15dc90963eb153f6ecc71b7076fbb66cd67a2abd544fb80",
+  "python": "/private/tmp/coursework-review-venv/bin/python",
+  "resolved_codex_executable": "/opt/homebrew/bin/codex",
+  "requested_model": "gpt-6-astra",
+  "batch_timeout_seconds": 6000,
+  "source_dataset_protocol_sha256_initial": "e76018a62b6c3fe8915ce5d620304986eafe4de5404d568604cb92c3cb591a78",
+  "started_at_utc": "2026-11-23T21:38:12.114365+00:00",
+  "status": "complete",
+  "batches": [
+    {
+      "split": "development",
+      "repetition": 1,
+      "status": "complete"
+    },
+    {
+      "split": "new_cases",
+      "repetition": 1,
+      "status": "complete"
+    },
+    {
+      "split": "development",
+      "repetition": 2,
+      "status": "complete"
+    },
+    {
+      "split": "new_cases",
+      "repetition": 2,
+      "status": "complete"
+    },
+    {
+      "split": "development",
+      "repetition": 3,
+      "status": "complete"
+    },
+    {
+      "split": "new_cases",
+      "repetition": 3,
+      "status": "complete"
+    }
+  ],
+  "finished_at_utc": "2026-11-23T21:48:11.235894+00:00"
+}

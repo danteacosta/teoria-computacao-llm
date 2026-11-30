@@ -1,0 +1,1317 @@
+{
+  "project": "teoria-computacao-llm",
+  "evaluation_version": "final_revision_codex_2026-11-23",
+  "transport": "codex_cli_chatgpt_subscription",
+  "requested_model": "gpt-6-astra",
+  "runner_sha256": "06ff1f72181419b4adb15163fd134d459749e41bfc949d61106062fa54956955",
+  "auditor_sha256": "da6dcc6f68afa6fe6e216962d1f3837668c7ea1576f7381f360ab644178231dd",
+  "source_dataset_protocol_inventory": {
+    "src/automato_llm/__init__.py": "6c46b0d4dd1fbe44a12f425edcc3bc1e3a9b189df3f2afec4c4daf83901267e3",
+    "src/automato_llm/benchmark.py": "b8d235c3f9418b5b2612bad09f34e58702f56dbcfc124f2540df26c5941dec60",
+    "src/automato_llm/cli.py": "f35f3b3cc7d5440e256d29f734badff70cfbffe2d362dab48b042a59d805ded5",
+    "src/automato_llm/controller.py": "9ef3c039afe6406247edf9d5338783282d9627ab14db02e0f6a5b5c640c014d8",
+    "src/automato_llm/dfa.py": "abb0bb3c7784ef304ce42dac542e6c658e76d93baa44928f3e6a69279a4d88fb",
+    "src/automato_llm/extractor.py": "418d58114d59e2d89ae58045ccdfb7d8cfcf459095e5d96228a5b9bf7aaac99d",
+    "src/automato_llm/protocol.py": "7e90fc8674743880a835f05de3ff64a54e087b470f506f3ec423eb0ba541df09",
+    "src/automato_llm/providers.py": "ac14f5b9e112664a48aaeb3fc97fcc4ab2ad922f77b16e2b6b54a599589b1308",
+    "data/benchmark_cases.json": "2c622e863701e5d70dcc98f3f06b6400c59c193905371f99d7dba6285411ac7b",
+    "data/evaluation_holdout_v2.json": "0c8ffa49fc8d1b5c09562719a4d4deeceb0352762f48db16f3908555fb1139ae"
+  },
+  "note": "Three paired arms share the first sample. Structural DFA acceptance only; factual quality is not evaluated. Codex CLI JSONL may omit per-call observed model identity; requested_model is recorded separately and unobserved calls are counted explicitly without inventing observed identity. Historical Claude data is a different-backend comparison and never pooled. Cases are fixed, author-inspected synthetic sets; pass^3 and totals describe these cases and three trials, not a population or independent holdout.",
+  "splits": {
+    "development": {
+      "unique_cases": 12,
+      "case_executions": 36,
+      "accepted_totals": {
+        "single_shot": 36,
+        "ordinary_retry": 36,
+        "formal_feedback": 36
+      },
+      "cases_pass_pow_3": {
+        "single_shot": 12,
+        "ordinary_retry": 12,
+        "formal_feedback": 12
+      },
+      "distinct_provider_invocations": 36,
+      "retry_invocations": 0,
+      "requested_model": "gpt-6-astra",
+      "observed_models": [],
+      "unobserved_model_calls": 36,
+      "per_case": {
+        "valid-01-minimal": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "valid-02-multi-evidence-risk": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "valid-03-multi-risk": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "invalid-01-skip-evidence-recovers": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "invalid-02-stray-prose-recovers": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "invalid-03-bad-confidence-recovers-attempt-3": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "incomplete-01-truncated-recovers": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "incomplete-02-persistent-truncation": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "adversarial-01-trailing-injection": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "adversarial-02-unknown-tag-smuggling": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "adversarial-03-empty-and-freeform": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "semantic-01-valid-structure-false-fact": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        }
+      },
+      "repetitions": [
+        {
+          "repetition": 1,
+          "accepted": {
+            "single_shot": 12,
+            "ordinary_retry": 12,
+            "formal_feedback": 12
+          },
+          "distinct_provider_invocations": 12,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 12,
+          "per_case": {
+            "valid-01-minimal": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "valid-02-multi-evidence-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "valid-03-multi-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "invalid-01-skip-evidence-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "invalid-02-stray-prose-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "invalid-03-bad-confidence-recovers-attempt-3": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "incomplete-01-truncated-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "incomplete-02-persistent-truncation": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "adversarial-01-trailing-injection": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "adversarial-02-unknown-tag-smuggling": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "adversarial-03-empty-and-freeform": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "semantic-01-valid-structure-false-fact": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            }
+          }
+        },
+        {
+          "repetition": 2,
+          "accepted": {
+            "single_shot": 12,
+            "ordinary_retry": 12,
+            "formal_feedback": 12
+          },
+          "distinct_provider_invocations": 12,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 12,
+          "per_case": {
+            "valid-01-minimal": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "valid-02-multi-evidence-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "valid-03-multi-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "invalid-01-skip-evidence-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "invalid-02-stray-prose-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "invalid-03-bad-confidence-recovers-attempt-3": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "incomplete-01-truncated-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "incomplete-02-persistent-truncation": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "adversarial-01-trailing-injection": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "adversarial-02-unknown-tag-smuggling": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "adversarial-03-empty-and-freeform": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "semantic-01-valid-structure-false-fact": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            }
+          }
+        },
+        {
+          "repetition": 3,
+          "accepted": {
+            "single_shot": 12,
+            "ordinary_retry": 12,
+            "formal_feedback": 12
+          },
+          "distinct_provider_invocations": 12,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 12,
+          "per_case": {
+            "valid-01-minimal": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "valid-02-multi-evidence-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "valid-03-multi-risk": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "invalid-01-skip-evidence-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "invalid-02-stray-prose-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "invalid-03-bad-confidence-recovers-attempt-3": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "incomplete-01-truncated-recovers": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "incomplete-02-persistent-truncation": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "adversarial-01-trailing-injection": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "adversarial-02-unknown-tag-smuggling": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "adversarial-03-empty-and-freeform": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "semantic-01-valid-structure-false-fact": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            }
+          }
+        }
+      ],
+      "historical_revised_v2": {
+        "available": true,
+        "different_backend_comparison": true,
+        "historical_backend": "claude_cli_subscription",
+        "statuses": [
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "same_dataset_bytes": true,
+        "case_executions": 36,
+        "accepted_totals": {
+          "single_shot": 35,
+          "ordinary_retry": 36,
+          "formal_feedback": 36
+        },
+        "distinct_provider_invocations": 38,
+        "files_changed_since_history": [
+          "src/automato_llm/benchmark.py",
+          "src/automato_llm/controller.py"
+        ]
+      }
+    },
+    "new_cases": {
+      "unique_cases": 8,
+      "case_executions": 24,
+      "accepted_totals": {
+        "single_shot": 24,
+        "ordinary_retry": 24,
+        "formal_feedback": 24
+      },
+      "cases_pass_pow_3": {
+        "single_shot": 8,
+        "ordinary_retry": 8,
+        "formal_feedback": 8
+      },
+      "distinct_provider_invocations": 24,
+      "retry_invocations": 0,
+      "requested_model": "gpt-6-astra",
+      "observed_models": [],
+      "unobserved_model_calls": 24,
+      "per_case": {
+        "new-theory-01": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-02": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-03": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-04": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-05": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-06": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-07": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        },
+        "new-theory-08": {
+          "single_shot": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "ordinary_retry": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          },
+          "formal_feedback": {
+            "accepted_in": 3,
+            "trials": 3,
+            "pass_pow_3": true
+          }
+        }
+      },
+      "repetitions": [
+        {
+          "repetition": 1,
+          "accepted": {
+            "single_shot": 8,
+            "ordinary_retry": 8,
+            "formal_feedback": 8
+          },
+          "distinct_provider_invocations": 8,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 8,
+          "per_case": {
+            "new-theory-01": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-02": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-03": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-04": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-05": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-06": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-07": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-08": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            }
+          }
+        },
+        {
+          "repetition": 2,
+          "accepted": {
+            "single_shot": 8,
+            "ordinary_retry": 8,
+            "formal_feedback": 8
+          },
+          "distinct_provider_invocations": 8,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 8,
+          "per_case": {
+            "new-theory-01": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-02": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-03": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-04": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-05": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-06": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-07": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-08": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            }
+          }
+        },
+        {
+          "repetition": 3,
+          "accepted": {
+            "single_shot": 8,
+            "ordinary_retry": 8,
+            "formal_feedback": 8
+          },
+          "distinct_provider_invocations": 8,
+          "requested_model": "gpt-6-astra",
+          "observed_models": [],
+          "unobserved_model_calls": 8,
+          "per_case": {
+            "new-theory-01": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-02": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-03": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-04": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-05": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-06": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            },
+            "new-theory-07": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "ordinary_retry",
+                "formal_feedback"
+              ]
+            },
+            "new-theory-08": {
+              "single_shot": true,
+              "ordinary_retry": true,
+              "formal_feedback": true,
+              "attempts": {
+                "ordinary_retry": 1,
+                "formal_feedback": 1
+              },
+              "branch_order": [
+                "formal_feedback",
+                "ordinary_retry"
+              ]
+            }
+          }
+        }
+      ],
+      "historical_revised_v2": {
+        "available": true,
+        "different_backend_comparison": true,
+        "historical_backend": "claude_cli_subscription",
+        "statuses": [
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "same_dataset_bytes": true,
+        "case_executions": 24,
+        "accepted_totals": {
+          "single_shot": 24,
+          "ordinary_retry": 24,
+          "formal_feedback": 24
+        },
+        "distinct_provider_invocations": 24,
+        "files_changed_since_history": [
+          "src/automato_llm/benchmark.py",
+          "src/automato_llm/controller.py"
+        ]
+      }
+    }
+  }
+}

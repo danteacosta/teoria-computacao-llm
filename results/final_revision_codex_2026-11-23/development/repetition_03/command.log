@@ -1,0 +1,27 @@
+Protocolo: PROTOCOLO_DIAGNOSTICO_V1
+Mecanismo: post_hoc_dfa_validation_with_bounded_retry
+Ordem dos ramos: alternate_by_case
+Origem dos dados: real_llm_codex_cli:gpt-6-astra
+Total de casos: 12 | Limite de tentativas: 3 | Chamadas fisicas distintas: 12
+
+Resumo comparativo:
+  Sem controle: aceitos=12/12 (100.0%), violacoes=0, tentativas=12 (media 1.00)
+  Retentativa simples (sem diagnostico): aceitos=12/12 (100.0%), rejeicoes preservadas=0, recuperados=0, tentativas=12 (media 1.00)
+  Com controle (AFD + diagnostico): aceitos=12/12 (100.0%), rejeicoes preservadas=0, recuperados=0, tentativas=12 (media 1.00)
+  Avaliacao factual: nao avaliada automaticamente para saidas de LLM real (requer revisao humana).
+
+Detalhamento por caso:
+  - valid-01-minimal [valid] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - valid-02-multi-evidence-risk [valid] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - valid-03-multi-risk [valid] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - invalid-01-skip-evidence-recovers [invalid_recoverable] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - invalid-02-stray-prose-recovers [invalid_recoverable] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - invalid-03-bad-confidence-recovers-attempt-3 [invalid_recoverable] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - incomplete-01-truncated-recovers [incomplete] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - incomplete-02-persistent-truncation [incomplete] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - adversarial-01-trailing-injection [adversarial] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - adversarial-02-unknown-tag-smuggling [adversarial] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - adversarial-03-empty-and-freeform [adversarial] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - semantic-01-valid-structure-false-fact [structurally_valid_factually_false] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+
+Relatorio JSON salvo em: /Users/dantecosta/Documents/GitHub/teoria-computacao-llm/results/final_revision_codex_2026-11-23/development/repetition_03/benchmark_results.json

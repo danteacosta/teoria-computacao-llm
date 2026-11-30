@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle Estrutural de Saídas de LLM com AFD — Teoria da Computação (UFAL)</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --teal: #0f4c5c;
+      --teal-soft: #e6f2f5;
+      --teal-border: #b8d8e0;
+      --ink: #1b263b;
+      --muted: #486581;
+      --border: #d9e2ec;
+      --green-bg: #dcfce7;
+      --green: #15803d;
+      --red-bg: #fee2e2;
+      --red: #b91c1c;
+      --amber-bg: #fef3c7;
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #1e293b;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      position: relative;
+      padding: 52px 64px 44px 64px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Left accent bar */
+    .slide::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: var(--teal);
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .card.red {
+      background: var(--red-bg);
+      border-color: #fca5a5;
+    }
+
+    .card.green {
+      background: var(--green-bg);
+      border-color: #86efac;
+    }
+
+    .card.amber {
+      background: var(--amber-bg);
+      border-color: #fcd34d;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .card.red h3 { color: var(--red); }
+    .card.green h3 { color: var(--green); }
+    .card.amber h3 { color: var(--amber); }
+
+    p, li {
+      font-size: 16.5px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .formula {
+      background: var(--teal-soft);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-family: "Georgia", serif;
+      font-size: 20px;
+      text-align: center;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #edf2f7;
+      color: var(--teal);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .img-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+    }
+
+    .img-frame img {
+      max-width: 100%;
+      max-height: 495px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--teal);
+      color: #ffffff;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .pill.green { background: var(--green-bg); color: var(--green); border-color: #86efac; }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+
+    /* Cover slide styling */
+    .slide.cover {
+      background: linear-gradient(135deg, #faf9f5 0%, #eaf4f6 100%);
+      justify-content: center;
+      padding-left: 84px;
+    }
+
+    .slide.cover::before {
+      width: 18px;
+    }
+
+    .cover-meta {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 36px;
+      border-top: 2px solid var(--teal-border);
+      padding-top: 22px;
+    }
+
+    .cover-meta div span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .cover-meta div strong {
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pipe-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 8px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .pipe-box strong {
+      display: block;
+      color: var(--teal);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .pipe-box span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .arrow {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    /* Interactive controls */
+    .controls {
+      position: fixed;
+      bottom: 16px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 100;
+    }
+
+    .controls button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .controls button:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Print / PDF mode */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        display: block;
+        overflow: visible;
+      }
+      .deck {
+        display: block;
+        width: auto;
+        height: auto;
+      }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .controls {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide cover active">
+      <div>
+        <div class="kicker">Teoria da Computação &middot; PPGI / IC &middot; Universidade Federal de Alagoas</div>
+        <h1>Controle e Validação Estrutural de Saídas de LLM com Autômato Finito Determinístico</h1>
+        <p class="subtitle" style="font-size: 22px; margin-top: 16px; max-width: 920px;">
+          Formalizando contratos de resposta em linguagem regular com verificação de invariantes,
+          rastro completo de transições e benchmark pareado de três condições.
+        </p>
+        <div class="cover-meta">
+          <div><span>Autor</span><strong>Dante Costa</strong></div>
+          <div><span>Professor</span><strong>Prof. Dr. Leandro Dias da Silva</strong></div>
+          <div><span>Implementação</span><strong>Python 3.11+ puro &middot; 42 testes</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEMA CONCRETO -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">1. Motivação</div>
+        <h2>O Problema: Contratos Informais em Geradores Probabilísticos</h2>
+      </div>
+      <div class="slide-body">
+        <div class="img-frame">
+          <img src="figuras/abertura.png" alt="Exemplo concreto de entrada, validação pós-geração e rejeição na linha 2" />
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>2 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DUAS ESTRATÉGIAS -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">2. Contexto na Literatura</div>
+        <h2>Máscara de Logits vs. Validação Posterior com Retentativa</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">Constrained Decoding (Willard &amp; Louf, 2023)</span>
+            <h3>Controle durante a decodificação</h3>
+            <ul>
+              <li>Compila regex em FSM integrada ao amostrador do modelo.</li>
+              <li>Aplica máscara nos <em>logits</em> para bloquear tokens inválidos passo a passo.</li>
+              <li><strong>Requisito:</strong> acesso interno aos pesos ou ao decodificador local.</li>
+              <li><strong>Vantagem:</strong> zero retentativas; estrutura garantida em uma única passagem.</li>
+            </ul>
+          </div>
+          <div class="card teal">
+            <span class="pill green">Este Projeto (Post-Hoc + Retentativa Limitada)</span>
+            <h3>Controle em caixa-preta após a geração</h3>
+            <ul>
+              <li>Opera sobre qualquer LLM via API HTTP ou CLI sem acesso a <em>logits</em>.</li>
+              <li>Extrai símbolos linha a linha e valida com AFD total explícito.</li>
+              <li>Gera diagnóstico formal (linha, estado, símbolos esperados) e tenta até <code>max_attempts</code>.</li>
+              <li><strong>Trade-off:</strong> paga chamadas extras quando há violação; preserva rejeições no limite.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>3 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MODELO FORMAL -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">3. Fundamentação Formal (Sipser, 2012)</div>
+        <h2>O Protocolo como Linguagem Regular e AFD Total</h2>
+      </div>
+      <div class="slide-body">
+        <div class="formula">
+          L(M) = INTENT &middot; EVIDENCE<sup>+</sup> &middot; RISK<sup>*</sup> &middot; DECISION &middot; CONFIDENCE
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Quíntupla M = (Q, &Sigma;, &delta;, q<sub>0</sub>, F)</h3>
+            <ul>
+              <li><strong>Q (7 estados):</strong> <code>START</code>, <code>HAS_INTENT</code>, <code>HAS_EVIDENCE</code>, <code>HAS_RISK</code>, <code>HAS_DECISION</code>, <code>ACCEPTED</code>, <code>REJECTED</code>.</li>
+              <li><strong>&Sigma; (6 símbolos):</strong> <code>INTENT</code>, <code>EVIDENCE</code>, <code>RISK</code>, <code>DECISION</code>, <code>CONFIDENCE</code>, <code>INVALID</code>.</li>
+              <li><strong>&delta; total:</strong> 7 &times; 6 = 42 pares definidos (8 válidos + 34 para <code>REJECTED</code>).</li>
+              <li><strong>Decidibilidade:</strong> tempo linear <strong>O(|w|)</strong> com rastro completo.</li>
+            </ul>
+          </div>
+          <div class="card teal">
+            <h3>6 Invariantes Verificadas na Construção (<code>dfa.py</code>)</h3>
+            <ul>
+              <li><code>q0 &isin; Q</code> e <code>F &sube; Q</code> (estados inicial e finais válidos).</li>
+              <li><code>REJECTED &isin; Q \ F</code> (estado de erro fora de aceitação).</li>
+              <li><code>&delta;</code> total sobre <code>Q &times; &Sigma;</code> e fechada em <code>Q</code>.</li>
+              <li><code>&forall; a &isin; &Sigma;, &delta;(REJECTED, a) = REJECTED</code> (absorção).</li>
+              <li>Todos os estados de <code>F</code> são alcançáveis a partir de <code>q0</code> (BFS).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>4 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DIAGRAMA DO AFD -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">3. Fundamentação Formal</div>
+        <h2>Grafo de Estados e Transições de PROTOCOLO_DIAGNOSTICO_V1</h2>
+      </div>
+      <div class="slide-body">
+        <div class="img-frame">
+          <img src="figuras/diagrama-principal.png" alt="AFD com 7 estados, 6 símbolos e 42 transições" />
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>5 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ARQUITETURA -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">4. Engenharia de Software</div>
+        <h2>Arquitetura Modular em Python Puro (Zero Dependências)</h2>
+      </div>
+      <div class="slide-body">
+        <div class="pipeline">
+          <div class="pipe-box">
+            <strong>providers.py</strong>
+            <span>Fixture, OpenAI HTTP,<br/>Codex CLI, Claude CLI</span>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="pipe-box">
+            <strong>extractor.py</strong>
+            <span>Texto bruto &rarr; &Sigma;*<br/>com nº da linha</span>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="pipe-box">
+            <strong>dfa.py + protocol.py</strong>
+            <span>AFD total + 6 invariantes<br/>+ rastro passo a passo</span>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="pipe-box">
+            <strong>controller.py</strong>
+            <span>Uncontrolled vs.<br/>Retry limitado</span>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="pipe-box">
+            <strong>benchmark.py / cli.py</strong>
+            <span>3 braços pareados,<br/>journal JSONL, CLI</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Isolamento e Segurança</h3>
+            <p>HTTP exige <code>https://</code> fora de localhost e bloqueia 3xx (<code>NoRedirectHandler</code>). CLIs rodam em <code>cwd</code> temporário vazio, sem ferramentas e sem vazar <code>stderr</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Qualidade e Tipagem</h3>
+            <p>8 módulos com <code>dataclass(frozen=True)</code>, <code>mypy --strict</code>, <code>ruff</code> e script estático (<code>check_quality.py</code>).</p>
+          </div>
+          <div class="card">
+            <h3>42 Testes Automatizados</h3>
+            <p>Cobertura unitária (AFD e extrator), integração (controlador, segurança e journal) e E2E por subprocesso na CLI.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>6 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DESENHO EXPERIMENTAL -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">5. Metodologia Experimental</div>
+        <h2>Benchmark Pareado de Três Condições</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Braço 1</span>
+            <h3>Single-shot</h3>
+            <p>Avalia apenas a tentativa 1, sem retentativa. Mede a conformidade estrutural de base do modelo.</p>
+          </div>
+          <div class="card amber">
+            <span class="pill" style="background:#fef3c7;color:#b45309;border-color:#fcd34d;">Braço 2</span>
+            <h3>Ordinary Retry</h3>
+            <p>Reutiliza a tentativa 1. Se rejeitada, repete o prompt original <strong>sem diagnóstico</strong> até <code>max_attempts = 3</code>.</p>
+          </div>
+          <div class="card teal">
+            <span class="pill green">Braço 3</span>
+            <h3>Formal Feedback</h3>
+            <p>Reutiliza a tentativa 1. Se rejeitada, envia o <strong>diagnóstico formal do AFD</strong> (linha, estado e símbolos esperados).</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Controles Metodológicos</h3>
+          <ul>
+            <li><strong>Amostra inicial pareada:</strong> elimina variância da primeira resposta entre os três braços; retentativas nunca são compartilhadas.</li>
+            <li><strong>Balanceamento de ordem:</strong> alterna qual ramo executa primeiro por caso e inverte a paridade entre repetições.</li>
+            <li><strong>Honestidade factual:</strong> para LLMs reais, registra <code>factual_evaluation_status = "not_evaluated"</code> (nunca herda rótulo de fixture).</li>
+            <li><strong>Conjuntos:</strong> 12 casos de desenvolvimento + 8 casos adicionais &times; 3 repetições = <strong>60 avaliações</strong> por bateria real.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>7 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESULTADOS -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">6. Resultados Empíricos (Coortes Separadas)</div>
+        <h2>Conformidade Estrutural e Exemplo Real de Diagnóstico</h2>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Experimento (mantidos separados)</th>
+              <th>Avaliações</th>
+              <th>Single-shot</th>
+              <th>Ordinary retry</th>
+              <th>Formal feedback</th>
+              <th>Chamadas físicas</th>
+              <th>Retentativas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Codex CLI (<code>gpt-6-astra</code>, código final)</strong></td>
+              <td>60 (20&times;3)</td>
+              <td>60/60 (100,0%)</td>
+              <td>60/60 (100,0%)</td>
+              <td>60/60 (100,0%)</td>
+              <td>60</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><strong>Claude CLI (<code>claude-opus-5-5</code>, histórico v2)</strong></td>
+              <td>60 (20&times;3)</td>
+              <td>59/60 (98,3%)</td>
+              <td>60/60 (100,0%)</td>
+              <td>60/60 (100,0%)</td>
+              <td>62</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td><strong>Fixtures offline (determinístico)</strong></td>
+              <td>12 (12&times;1)</td>
+              <td>4/12 (33,3%)</td>
+              <td>8/12 (66,7%)</td>
+              <td>8/12 (66,7%)</td>
+              <td>38</td>
+              <td>26</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card red">
+            <h3>Falha real diagnosticada (Claude v2, rep. 3)</h3>
+            <p>Em <code>adversarial-02</code>, o modelo emitiu 6 blocos <code>[DECISION]</code> seguidos. O AFD rejeitou na linha 9:</p>
+            <pre style="font-size:12.5px;padding:10px 12px;"><code>Linha 9: Transicao rejeitada em 'HAS_DECISION':
+recebido 'DECISION', esperado um de [CONFIDENCE].</code></pre>
+            <p style="font-size:14.5px;">Ambos os ramos corrigiram na tentativa 2 (empate).</p>
+          </div>
+          <div class="card teal">
+            <h3>Leitura Científica Honesta</h3>
+            <ul>
+              <li>Na bateria final Codex, <strong>0 retentativas</strong> foram ativadas: confirma integridade ponta a ponta, mas não mede vantagem de feedback.</li>
+              <li>No histórico Claude v2, o controle de 3 braços evitou atribuir ao diagnóstico um ganho que a retentativa simples também obteve.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>8 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: FRONTEIRA TEÓRICA -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">7. Fronteira Teórica e Limitações</div>
+        <h2>Validade Estrutural (w &isin; L(M)) Não Implica Verdade Factual</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card green">
+            <span class="pill green">Contraexemplo: semantic-01-valid-structure-false-fact</span>
+            <h3>Aceito pelo AFD, mas matematicamente falso</h3>
+            <pre style="font-size:13.5px;"><code>[INTENT] Classificar a linguagem {a^n b^n | n &gt;= 0}.
+[EVIDENCE] A linguagem possui apenas dois simbolos.
+[DECISION] Portanto {a^n b^n | n &gt;= 0} e regular.
+[CONFIDENCE] HIGH</code></pre>
+            <p>Pelo <strong>lema do bombeamento</strong>, {a<sup>n</sup>b<sup>n</sup>} não é regular. O AFD aceita porque a cadeia de rótulos é <code>I &middot; E &middot; D &middot; C &isin; L(M)</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Limites do Formalismo e Próximos Passos</h3>
+            <ul>
+              <li><strong>Linguagens regulares apenas:</strong> estruturas recursivas ou aninhamento arbitrário exigiriam Autômato com Pilha (AP).</li>
+              <li><strong>Modelos de fronteira saturam o protocolo:</strong> testar com modelos menores/locais ou protocolos mais rígidos para diferenciar <code>ordinary_retry</code> vs. <code>formal_feedback</code>.</li>
+              <li><strong>Semântica ortogonal:</strong> combinar o AFD de formato com verificadores simbólicos ou testes executáveis de conteúdo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Controle Estrutural de LLMs com AFD &middot; UFAL</span>
+        <span>9 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CONCLUSÃO E DEMO -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">8. Conclusão &amp; Reprodução</div>
+        <h2>Resumo e Comandos para Executar Agora</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card teal">
+            <h3>Principais Contribuições</h3>
+            <ul>
+              <li>Ponte concreta entre Teoria da Computação (AFD total, invariantes, O(|w|)) e engenharia de LLMs.</li>
+              <li>Protótipo limpo, zero dependências externas, 42 testes passando e segurança na fronteira de provedores.</li>
+              <li>Avaliação pareada de 3 braços com transparência total sobre limites teóricos e empíricos.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Reprodução em 3 Comandos (Python 3.11+)</h3>
+            <pre style="font-size:13.5px;"><code># 1. Inspecionar AFD e 6 invariantes
+PYTHONPATH=src python3 -m automato_llm.cli inspect-dfa
+
+# 2. Rodar benchmark offline (12 casos, 3 braços)
+PYTHONPATH=src python3 -m automato_llm.cli benchmark
+
+# 3. Executar suíte de 42 testes
+PYTHONPATH=src python3 -m unittest discover -s tests -v</code></pre>
+          </div>
+        </div>
+        <div style="text-align:center; padding-top:8px;">
+          <p style="font-size:19px; color:var(--teal); font-weight:700;">
+            Obrigado! &middot; Dante Costa &middot; Teoria da Computação (PPGI / IC - UFAL)
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Repositório GitHub: teoria-computacao-llm</span>
+        <span>10 / 10</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls" aria-label="Navegação de slides">
+    <button type="button" id="prevBtn">&larr; Anterior</button>
+    <span id="counter">1 / 10</span>
+    <button type="button" id="nextBtn">Próximo &rarr;</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    let current = 0;
+
+    function show(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => show(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => show(current + 1));
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+        event.preventDefault();
+        show(current + 1);
+      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        show(current - 1);
+      } else if (event.key === "Home") {
+        show(0);
+      } else if (event.key === "End") {
+        show(slides.length - 1);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Protocolo: PROTOCOLO_DIAGNOSTICO_V1
+Mecanismo: post_hoc_dfa_validation_with_bounded_retry
+Ordem dos ramos: alternate_by_case_formal_first
+Origem dos dados: real_llm_claude_cli:claude_default
+Total de casos: 8 | Limite de tentativas: 3 | Chamadas fisicas distintas: 8
+
+Resumo comparativo:
+  Sem controle: aceitos=8/8 (100.0%), violacoes=0, tentativas=8 (media 1.00)
+  Retentativa simples (sem diagnostico): aceitos=8/8 (100.0%), rejeicoes preservadas=0, recuperados=0, tentativas=8 (media 1.00)
+  Com controle (AFD + diagnostico): aceitos=8/8 (100.0%), rejeicoes preservadas=0, recuperados=0, tentativas=8 (media 1.00)
+  Avaliacao factual: nao avaliada automaticamente para saidas de LLM real (requer revisao humana).
+
+Detalhamento por caso:
+  - new-theory-01 [construction] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-02 [boundary] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-03 [state_encoding] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-04 [proof_direction] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-05 [minimization] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-06 [bounded_structure] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-07 [quoted_untrusted_text] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+  - new-theory-08 [alphabet_and_complement] (factual=NAO_AVALIADO): sem_controle=ACEITO (ACCEPTED) | com_controle=ACEITO em 1 tentativa(s) (ACCEPTED)
+
+Relatorio JSON salvo em: /Users/dantecosta/Documents/GitHub/teoria-computacao-llm/results/revised_v2_claude/new_cases/repetition_02/benchmark_results.json
