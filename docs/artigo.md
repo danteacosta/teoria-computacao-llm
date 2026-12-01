@@ -131,7 +131,7 @@ No benchmark determinístico offline (`results/offline_benchmark_results.json`),
 
 ## 6. Limitações e Trabalhos Futuros
 
-- **Poder expressivo:** por ser um AFD, o reconhecedor decide apenas linguagens regulares; protocolos com aninhamento arbitrário (por exemplo, provas hierárquicas ou JSON recursivo de profundidade ilimitada) exigiriam um autômato com pilha (AP).
+- **Poder expressivo:** por ser um AFD, o reconhecedor decide apenas linguagens regulares; protocolos com aninhamento arbitrário (por exemplo, provas hierárquicas ou JSON recursivo de profundidade ilimitada) exigiriam um autômato com pilha (AP). Sob a ótica de Redes de Petri, um AFD corresponde exatamente à subclasse 1-limitada de *State Machines* (um único *token* percorrendo os estados); Redes de Petri gerais só agregariam poder expressivo em cenários de concorrência ou sincronização multiagente com múltiplos fluxos simultâneos.
 - **Custo de validação posterior:** diferente da máscara de logits (Willard e Louf, 2023), a validação posterior não impede geração inválida token a token e incorre em latência adicional quando há retentativa.
 - **Saturação em modelos de fronteira:** modelos recentes já atingem 98% a 100% na primeira tentativa em protocolos lineares de 5 rótulos. Trabalhos futuros podem avaliar o mesmo arcabouço com modelos menores (locais/quantizados) ou protocolos regulares mais restritos para medir com maior poder estatístico a diferença entre `ordinary_retry` e `formal_feedback`.
 - **Verificação semântica ortogonal:** combinar o AFD estrutural com verificadores externos (testes executáveis, solucionadores simbólicos ou checagem factual) permitiria cobrir tanto forma quanto conteúdo.
