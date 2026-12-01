@@ -140,7 +140,16 @@ No benchmark determinístico offline (`results/offline_benchmark_results.json`),
 
 ## 7. Conclusão
 
-Este trabalho demonstrou como conceitos fundamentais de Teoria da Computação (definição formal de AFD total, estado absorvente, invariantes estruturais e decidibilidade em tempo linear $O(|w|)$) traduzem-se diretamente em um componente de software simples, testável e auditável para controle estrutural de saídas de LLMs. O protótipo entregue conta com 42 testes automatizados, zero dependências externas, CLI reproduzível e avaliação experimental transparente que explicita tanto as garantias quanto os limites teóricos do método.
+Este trabalho demonstrou na prática como um formalismo clássico de Teoria da Computação, o Autômato Finito Determinístico total $M = (Q, \Sigma, \delta, q_0, F)$ com estado absorvente e 6 invariantes verificadas em construção, transforma contratos informais de resposta de LLMs em uma propriedade decidível em tempo linear $O(|w|)$, com rastro auditável e zero dependências externas.
+
+Os resultados experimentais revelam quatro lições concretas que vão além da prova de conceito:
+
+1. **Conformidade de base elevada em modelos de fronteira:** na bateria final sobre o código entregue (Codex CLI, `gpt-6-astra`), o modelo atingiu `60/60` (`100,0%`, `20/20` em `pass^3`) já na tentativa 1, sem acionar nenhuma retentativa. Em protocolos lineares de 5 rótulos, modelos de fronteira já apresentam alta aderência estrutural, o que desloca o principal valor do AFD nesse regime de *corretor frequente* para *barreira formal determinística* (garantia de contrato e auditoria de violações raras).
+2. **Importância metodológica do controle de três braços:** na bateria histórica com Claude CLI (`claude-opus-5-5`, 62 chamadas), o AFD capturou uma violação real não trivial (`adversarial-02`, 6 blocos `[DECISION]` consecutivos rejeitados na linha 9), elevando a taxa de aceitação de `59/60` (`98,3%`) para `60/60` (`100,0%`). Contudo, tanto `ordinary_retry` quanto `formal_feedback` recuperaram o formato na tentativa 2. Sem o braço de retentativa simples pareada na tentativa 1, esse ganho teria sido atribuído erroneamente ao texto do diagnóstico formal.
+3. **Verificação completa dos caminhos de falha e rejeição:** enquanto as baterias reais acionaram poucas ou nenhuma retentativa, o benchmark determinístico offline (`4/12` para `8/12`, preservando 4 rejeições persistentes em `max_attempts = 3`) e a suíte de 42 testes automatizados confirmam que a recuperação, o bloqueio no teto de tentativas e o diagnóstico por linha operam exatamente conforme especificado.
+4. **Separação rigorosa entre sintaxe e semântica:** o contraexemplo `semantic-01-valid-structure-false-fact` (que afirma falsamente que $\{a^n b^n \mid n \ge 0\}$ é regular e ainda assim é aceito pelo AFD) confirma empiricamente a fronteira teórica do modelo: um reconhecedor regular garante conformidade à linguagem $L(M)$, mas não substitui verificação factual ou semântica.
+
+Em conjunto, o protótipo e a avaliação indicam que o controle posterior por AFD é uma camada leve, explicável e imediatamente aplicável a qualquer LLM em caixa-preta, cujo maior potencial de ganho nas retentativas guiadas tende a aparecer em modelos menores ou protocolos regulares mais restritivos, combinados a verificadores semânticos ortogonais.
 
 ---
 

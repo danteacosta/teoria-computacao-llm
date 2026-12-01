@@ -748,16 +748,17 @@ recebido 'DECISION', esperado um de [CONFIDENCE].</code></pre>
     <section class="slide">
       <div class="slide-header">
         <div class="kicker">8. Conclusão &amp; Reprodução</div>
-        <h2>Resumo e Comandos para Executar Agora</h2>
+        <h2>O Que os Resultados Mostram na Prática</h2>
       </div>
       <div class="slide-body">
         <div class="grid-2">
           <div class="card teal">
-            <h3>Principais Contribuições</h3>
+            <h3>Síntese dos Achados</h3>
             <ul>
-              <li>Ponte concreta entre Teoria da Computação (AFD total, invariantes, O(|w|)) e engenharia de LLMs.</li>
-              <li>Protótipo limpo, zero dependências externas, 42 testes passando e segurança na fronteira de provedores.</li>
-              <li>Avaliação pareada de 3 braços com transparência total sobre limites teóricos e empíricos.</li>
+              <li><strong>Alta aderência inicial:</strong> Codex CLI atingiu <code>60/60</code> na tentativa 1 (<code>0</code> retentativas); o AFD atua sobretudo como barreira determinística <em>O(|w|)</em> e auditor de casos raros.</li>
+              <li><strong>Controle de 3 braços evita viés:</strong> no histórico Claude v2 (<code>59/60 &rarr; 60/60</code>), o AFD barrou 6 <code>[DECISION]</code> na linha 9, mas <code>ordinary_retry</code> e <code>formal_feedback</code> empataram na recuperação.</li>
+              <li><strong>Falhas e rejeições validadas:</strong> fixtures offline (<code>4/12 &rarr; 8/12</code>, 4 rejeições preservadas) + 42 testes comprovam o comportamento sob erro.</li>
+              <li><strong>Forma &ne; Verdade:</strong> <code>{a<sup>n</sup>b<sup>n</sup>}</code> aceito reforça que o AFD garante <code>w &isin; L(M)</code>, exigindo verificadores semânticos ortogonais.</li>
             </ul>
           </div>
           <div class="card">
@@ -770,16 +771,19 @@ PYTHONPATH=src python3 -m automato_llm.cli benchmark
 
 # 3. Executar suíte de 42 testes
 PYTHONPATH=src python3 -m unittest discover -s tests -v</code></pre>
+            <p style="font-size:14.5px; color:var(--muted); margin-top:4px;">
+              <strong>Próximo passo natural:</strong> avaliar o mesmo arcabouço em modelos menores/locais ou protocolos mais restritivos, onde o feedback formal tende a se diferenciar mais da retentativa simples.
+            </p>
           </div>
         </div>
-        <div style="text-align:center; padding-top:8px;">
-          <p style="font-size:19px; color:var(--teal); font-weight:700;">
+        <div style="text-align:center; padding-top:4px;">
+          <p style="font-size:18px; color:var(--teal); font-weight:700;">
             Obrigado! &middot; Dante Costa &middot; Teoria da Computação (PPGI / IC - UFAL)
           </p>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Repositório GitHub: teoria-computacao-llm</span>
+        <span>Repositório GitHub: danteacosta/teoria-computacao-llm</span>
         <span>10 / 10</span>
       </div>
     </section>
